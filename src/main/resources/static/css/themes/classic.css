@@ -1,0 +1,52 @@
+/* Theme "classic": navy header band, gold accent, serif headings, square corners. Corporate and conservative. */
+@import url("_topnav.css");
+
+:root {
+    color-scheme: light;
+    --ink: #10233f;
+    --ink-2: #3b4b63;
+    --muted: #6a778b;
+    --line: #d9dee6;
+    --line-strong: #c2cad6;
+    --bg: #f1f2f4;
+    --surface: #ffffff;
+    --surface-2: #f6f7f9;
+
+    --brand: #0b2545;
+    --brand-hover: #163a6b;
+    --brand-soft: #e3e9f2;
+    --on-brand: #ffffff;
+    --accent: #c9a227;
+
+    --ok: #17703f;
+    --ok-soft: #e0f3e8;
+    --err: #b3261e;
+    --err-soft: #fce8e6;
+    --warn: #8a5a00;
+    --warn-soft: #fdf0d5;
+
+    --side: #0b2545;
+    --side-text: #c7d2e3;
+    --side-active: #14325c;
+
+    --radius: 4px;
+    --radius-sm: 3px;
+    --shadow: 0 1px 2px rgba(11, 37, 69, .08);
+    --focus: 0 0 0 3px rgba(201, 162, 39, .45);
+}
+
+h1, h2, .auth-card h2, .error-code, .paper-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+a { color: #0b4a9a; }
+.brand-mark { background: var(--accent); color: #1a1400; border-radius: 3px; font-family: Georgia, "Times New Roman", serif; }
+.nav a.active { color: #fff; }
+th { background: #eef1f5; color: var(--ink-2); }
+.card-head { background: var(--surface-2); border-radius: var(--radius) var(--radius) 0 0; }
+.avatar { background: var(--brand-soft); color: var(--brand); }
+
+.auth-art { background: linear-gradient(160deg, #0b2545, #10305a 70%); }
+.auth-art h1 { font-family: Georgia, "Times New Roman", serif; }

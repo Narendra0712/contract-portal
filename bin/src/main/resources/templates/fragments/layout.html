@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- <head> content shared by every page -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title th:text="${title} + ' - ' + ${brandName}">Page - Brand</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:if="${theme != 'default'}" th:href="@{/css/themes/{t}.css(t=${theme})}">
+    <script th:src="@{/js/portal.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Left navigation. 'active' is one of: search, statement, otp -->
+<aside th:fragment="sidebar(active)" class="sidebar">
+    <a class="brand" th:href="@{/Call_Center/login.do}">
+        <img class="brand-logo" th:if="${!#strings.isEmpty(logoUrl)}" th:src="@{${logoUrl}}" th:alt="${brandName}">
+        <span class="brand-mark" th:if="${#strings.isEmpty(logoUrl)}" th:text="${#strings.substring(brandName, 0, 1)}">Y</span>
+        <span th:if="${#strings.isEmpty(logoUrl)}">
+            <span class="brand-name" th:text="${brandName}">YOUR BRAND</span><br>
+            <span class="brand-sub">Contract notes</span>
+        </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+        <a th:href="@{/Call_Center/login.do}" data-nav="search"
+           th:classappend="${active == 'search'} ? 'active'"
+           th:aria-current="${active == 'search'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            Search Documents
+        </a>
+        <a th:href="@{/Call_Center/ViewStatement.do}" data-nav="statements"
+           th:classappend="${active == 'statements'} ? 'active'"
+           th:aria-current="${active == 'statements'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Statement list
+        </a>
+        <a th:href="@{/Call_Center/statement.do}" data-nav="statement"
+           th:classappend="${active == 'statement'} ? 'active'"
+           th:aria-current="${active == 'statement'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Statement PDF
+        </a>
+        <a th:href="@{/Call_Center/otplogs.do}" data-nav="otp"
+           th:classappend="${active == 'otp'} ? 'active'"
+           th:aria-current="${active == 'otp'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Login OTP Logs
+        </a>
+    </nav>
+
+    <div class="side-foot">Signed-in sessions are logged for audit.</div>
+</aside>
+
+<!-- Top bar: who is signed in + sign out -->
+<header th:fragment="topbar" class="topbar">
+    <div class="user">
+        <span class="avatar" aria-hidden="true" th:text="${#strings.substring(userName, 0, 1)}">D</span>
+        <div>
+            <div class="user-name" th:text="${userName}">demo</div>
+            <div class="user-meta">Last sign-in <span class="num" th:text="${lastLoginText}">2026-12-09 16:56:48</span></div>
+        </div>
+    </div>
+    <a class="btn btn-secondary btn-sm" th:href="@{/Call_Center/logout.do}">Sign out</a>
+</header>
+
+<!-- Success / error messages (flash attributes) -->
+<div th:fragment="alerts">
+    <div class="alert ok" role="status" th:if="${flashOk}" th:text="${flashOk}">Done.</div>
+    <div class="alert err" role="alert" th:if="${flashError}" th:text="${flashError}">Something went wrong.</div>
+</div>
+
+</body>
+</html>

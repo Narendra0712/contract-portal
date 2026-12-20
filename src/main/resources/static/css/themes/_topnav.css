@@ -1,0 +1,26 @@
+/* Shared by the "airy" and "classic" themes: turns the left sidebar into a top navigation bar.
+   Desktop only - phones keep the stacked layout from portal.css. */
+@media (min-width: 861px) {
+    .shell { display: block; }
+
+    .sidebar {
+        position: sticky; top: 0; z-index: 10;
+        height: 64px; flex-direction: row; align-items: center;
+        gap: 28px;
+        /* line the brand up with the left edge of the 1080px page column */
+        padding: 0 max(32px, calc((100% - 1080px) / 2 + 32px));
+    }
+    .brand-sub, .side-foot { display: none; }
+    .brand { padding-left: 0; }
+
+    .nav { flex-direction: row; gap: 2px; margin-left: 8px; align-self: stretch; }
+    .nav a { border-radius: 0; padding: 0 16px; height: 64px; }
+    .nav a:hover { background: transparent; }
+    .nav a.active { background: transparent; box-shadow: inset 0 -3px 0 var(--accent); }
+
+    .topbar {
+        background: transparent; border-bottom: 0;
+        padding: 18px 32px 0; max-width: 1080px; width: 100%; margin: 0 auto;
+    }
+    .page { margin: 0 auto; padding-top: 18px; }
+}

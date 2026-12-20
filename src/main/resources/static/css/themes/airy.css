@@ -1,0 +1,59 @@
+/* Theme "airy": light, top navigation, ultramarine accent, rounded and spacious. */
+@import url("_topnav.css");
+
+:root {
+    color-scheme: light;
+    --ink: #161a3a;
+    --ink-2: #444a6d;
+    --muted: #767c9b;
+    --line: #e4e6f2;
+    --line-strong: #cfd3e8;
+    --bg: #f5f6fb;
+    --surface: #ffffff;
+    --surface-2: #f6f7fd;
+
+    --brand: #2b3fd6;
+    --brand-hover: #2233b4;
+    --brand-soft: #e6e9fd;
+    --on-brand: #ffffff;
+    --accent: #2b3fd6;
+
+    --ok: #157347;
+    --ok-soft: #e1f4ea;
+    --err: #b3261e;
+    --err-soft: #fce8e6;
+    --warn: #8a5a00;
+    --warn-soft: #fdf0d5;
+
+    --side: #ffffff;
+    --side-text: #4a5073;
+    --side-active: #f0f2fc;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 2px rgba(22, 26, 58, .04), 0 14px 34px rgba(43, 63, 214, .07);
+    --focus: 0 0 0 3px rgba(43, 63, 214, .28);
+}
+
+.sidebar { border-bottom: 1px solid var(--line); }
+.brand, .brand-name { color: var(--ink); }
+.brand-mark { background: var(--brand); color: #fff; border-radius: 12px; }
+.nav a { color: var(--side-text); }
+.nav a:hover { color: var(--ink); background: var(--side-active); }
+.nav a.active { color: var(--brand); }
+
+.btn { border-radius: 999px; }
+.btn-sm { padding: 0 16px; }
+th { background: transparent; border-bottom-color: var(--line-strong); }
+.avatar { background: var(--brand-soft); color: var(--brand); }
+.actionbar { border-radius: 0 0 var(--radius) var(--radius); }
+
+.auth-art {
+    background:
+        radial-gradient(800px 480px at 8% 0%, #dde1ff, transparent 60%),
+        linear-gradient(160deg, #eef0ff, #f5f6fb);
+    color: var(--ink);
+}
+.auth-art .brand, .auth-art .brand-name { color: var(--ink); }
+.auth-art p { color: var(--muted); }
+.paper { box-shadow: 0 24px 50px rgba(43, 63, 214, .18), 0 0 0 1px #e4e6f2; }

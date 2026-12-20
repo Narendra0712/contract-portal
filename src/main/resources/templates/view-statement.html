@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Statement On Demand')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: sidebar('statements')}"></aside>
+
+    <div class="main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+
+        <main class="page">
+            <div class="page-head">
+                <div>
+                    <h1>Statement On Demand</h1>
+                    <p>Every statement of an account. Downloads are password-protected PDFs.</p>
+                </div>
+            </div>
+
+            <form class="card card-pad stmt-search" th:action="@{/Call_Center/ViewStatement.do}" method="get">
+                <div class="field">
+                    <label for="accountNo">Account number</label>
+                    <input id="accountNo" name="accountNo" type="text" th:value="${accountNo}"
+                           placeholder="e.g. DEMO000001" autocomplete="off" autofocus>
+                </div>
+                <button class="btn" type="submit">Show statements</button>
+            </form>
+
+            <div class="card stmt-list" th:if="${accountNo != null and !#strings.isEmpty(accountNo)}">
+                <div class="card-head" th:if="${customer != null}">
+                    <strong th:text="${customer.name}">Customer</strong>
+                    <span class="muted" th:text="${customer.accountNo}">ACC001</span>
+                </div>
+
+                <div class="empty" th:if="${customer == null}">
+                    <h2>No customer found</h2>
+                    <p>Check the account number and try again.</p>
+                </div>
+
+                <div class="empty" th:if="${customer != null and #lists.isEmpty(statements)}">
+                    <h2>No statements yet</h2>
+                    <p>This account has no contract notes or statements.</p>
+                </div>
+
+                <div class="table-wrap" th:if="${customer != null and !#lists.isEmpty(statements)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Invoice Date</th>
+                            <th>Invoice No.</th>
+                            <th>Exchange</th>
+                            <th class="right">Download</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="s : ${statements}">
+                            <td class="num" th:text="${#temporals.format(s.date, dateFormat)}">02/11/2025</td>
+                            <td class="num" th:text="${s.contractNo}">CN-1001</td>
+                            <td th:text="${s.exchange != null and !#strings.isEmpty(s.exchange)} ? ${s.exchange} : '-'">OTHRDB</td>
+                            <td class="right">
+                                <a class="dl-link"
+                                   th:href="@{/Call_Center/report/contract-note.pdf(statementDate=${#temporals.format(s.date, 'dd/MM/yyyy')}, matchId=${s.matchId}, contractNo=${s.contractNo}, disposition='attachment')}"
+                                   th:attr="aria-label='Download ' + ${s.contractNo}">
+                                    <span>Download</span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

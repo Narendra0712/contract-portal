@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body class="auth-body">
+<main class="auth-center">
+    <section class="auth-card card welcome">
+        <div class="welcome-logo">
+            <img class="welcome-img" th:if="${!#strings.isEmpty(logoUrl)}" th:src="@{${logoUrl}}" th:alt="${brandName}">
+            <th:block th:if="${#strings.isEmpty(logoUrl)}">
+                <span class="brand-mark" aria-hidden="true" th:text="${#strings.substring(brandName, 0, 1)}">Y</span>
+                <span class="brand-name" th:text="${brandName}">YOUR BRAND</span>
+            </th:block>
+        </div>
+        <h1>Welcome to <span th:text="${brandName}">YOUR BRAND</span></h1>
+        <a class="btn btn-welcome" th:href="@{/Call_Center/Welcome.do}">Sign in</a>
+    </section>
+</main>
+</body>
+</html>

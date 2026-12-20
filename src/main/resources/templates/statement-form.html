@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Statement PDF')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: sidebar('statement')}"></aside>
+
+    <div class="main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+
+        <main class="page">
+            <div class="page-head">
+                <div>
+                    <h1>Statement PDF</h1>
+                    <p>Enter the statement date, match id and contract number to build the PDF.</p>
+                </div>
+            </div>
+
+            <div class="split">
+
+                <form class="card card-pad" th:action="@{/Call_Center/statement.do}" th:object="${req}" method="post" novalidate>
+                    <div class="alert err" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                        <span th:each="e : ${#fields.globalErrors()}" th:text="${e}">No contract found.</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="statementDate">Statement date</label>
+                        <input id="statementDate" type="text" th:field="*{statementDate}" placeholder="dd/MM/yyyy" inputmode="numeric" class="num">
+                        <span class="field-error" th:if="${#fields.hasErrors('statementDate')}" th:errors="*{statementDate}">Required</span>
+                    </div>
+
+                    <div class="field" style="margin-top:16px">
+                        <label for="matchId">Match id</label>
+                        <input id="matchId" type="text" th:field="*{matchId}" placeholder="e.g. M-5001" autocomplete="off">
+                        <span class="field-error" th:if="${#fields.hasErrors('matchId')}" th:errors="*{matchId}">Required</span>
+                    </div>
+
+                    <div class="field" style="margin-top:16px">
+                        <label for="contractNo">Contract number</label>
+                        <input id="contractNo" type="text" th:field="*{contractNo}" placeholder="e.g. CN-1001" autocomplete="off">
+                        <span class="field-error" th:if="${#fields.hasErrors('contractNo')}" th:errors="*{contractNo}">Required</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn" type="submit">Generate PDF</button>
+                        <a class="btn btn-ghost" th:href="@{/Call_Center/statement.do}">Clear</a>
+                    </div>
+
+                    <p class="hint" style="margin-top:18px">
+                        Demo data: match id <code>M-5001</code> with contract <code>CN-1001</code>
+                        (also M-5002 / CN-1002, M-5003 / CN-1003, M-5004 / CN-1004).
+                    </p>
+                </form>
+
+                <section class="card" aria-label="PDF preview">
+                    <div class="card-head">
+                        <h2>Preview</h2>
+                        <div class="preview-head" th:if="${generated}">
+                            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener"
+                               th:href="@{/Call_Center/report/contract-note.pdf(statementDate=${#temporals.format(req.statementDate,'dd/MM/yyyy')},matchId=${req.matchId},contractNo=${req.contractNo})}">Open in new tab</a>
+                            <a class="btn btn-sm"
+                               th:href="@{/Call_Center/report/contract-note.pdf(statementDate=${#temporals.format(req.statementDate,'dd/MM/yyyy')},matchId=${req.matchId},contractNo=${req.contractNo},disposition='attachment')}">Download PDF</a>
+                        </div>
+                    </div>
+
+                    <iframe class="pdf" title="Contract note PDF" th:if="${generated}"
+                            th:src="@{/Call_Center/report/contract-note.pdf(statementDate=${#temporals.format(req.statementDate,'dd/MM/yyyy')},matchId=${req.matchId},contractNo=${req.contractNo})}"></iframe>
+
+                    <div class="empty" th:unless="${generated}">
+                        <h2>Nothing to preview yet</h2>
+                        <p>Fill in the three fields and choose Generate PDF. The document appears here.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

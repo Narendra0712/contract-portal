@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Search documents')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: sidebar('search')}"></aside>
+
+    <div class="main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+
+        <main class="page">
+            <div class="page-head">
+                <div>
+                    <h1>Search documents</h1>
+                    <p>Find a client's contract notes and statements by account and date range.</p>
+                </div>
+            </div>
+
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <form class="card card-pad" th:action="@{/Call_Center/contractnote.do}" th:object="${form}" method="post" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="accountNo">Account number</label>
+                        <input id="accountNo" type="text" th:field="*{accountNo}" placeholder="e.g. DEMO000001" autocomplete="off" autofocus>
+                        <span class="field-error" th:if="${#fields.hasErrors('accountNo')}" th:errors="*{accountNo}">Required</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="docType">Document type</label>
+                        <select id="docType" th:field="*{docType}">
+                            <option th:each="d : ${docTypes}" th:value="${d}" th:text="${d}">Contract Note</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="fromDate">From</label>
+                        <input id="fromDate" type="text" th:field="*{fromDate}" placeholder="dd/MM/yyyy" inputmode="numeric" class="num">
+                        <span class="field-error" th:if="${#fields.hasErrors('fromDate')}" th:errors="*{fromDate}">Required</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="toDate">To</label>
+                        <input id="toDate" type="text" th:field="*{toDate}" placeholder="dd/MM/yyyy" inputmode="numeric" class="num">
+                        <span class="field-error" th:if="${#fields.hasErrors('toDate')}" th:errors="*{toDate}">Required</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn" type="submit">Search documents</button>
+                    <a class="btn btn-ghost" th:href="@{/Call_Center/login.do}">Clear</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

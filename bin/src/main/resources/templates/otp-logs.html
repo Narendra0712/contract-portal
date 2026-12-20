@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Login OTP logs')}"></head>
+<body>
+<div class="shell">
+    <aside th:replace="~{fragments/layout :: sidebar('otp')}"></aside>
+
+    <div class="main">
+        <header th:replace="~{fragments/layout :: topbar}"></header>
+
+        <main class="page">
+            <div class="page-head">
+                <div>
+                    <h1>Login OTP logs</h1>
+                    <p>Recent one-time passcode attempts for your login.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="empty" th:if="${#lists.isEmpty(logs)}">
+                    <h2>No OTP attempts yet</h2>
+                    <p>Attempts appear here after you request a one-time passcode.</p>
+                </div>
+
+                <div class="table-wrap" th:unless="${#lists.isEmpty(logs)}">
+                    <table>
+                        <thead>
+                        <tr><th>Login id</th><th>Time</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="l : ${logs}">
+                            <td th:text="${l.loginId}">demo</td>
+                            <td class="num" th:text="${#temporals.format(l.time, 'dd/MM/yyyy HH:mm:ss')}">12/12/2026 10:00:00</td>
+                            <td>
+                                <span class="pill" th:classappend="${l.status == 'VERIFIED'} ? 'ok' : 'warn'"
+                                      th:text="${#strings.capitalize(#strings.toLowerCase(l.status))}">Verified</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

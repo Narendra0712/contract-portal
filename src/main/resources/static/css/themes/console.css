@@ -1,0 +1,61 @@
+/* Theme "console": always dark, compact and data-dense, emerald accent, monospace figures. Keeps the left sidebar. */
+
+:root {
+    color-scheme: dark;
+    --ink: #e3ece8;
+    --ink-2: #b4c4bd;
+    --muted: #7f918a;
+    --line: #1d2a27;
+    --line-strong: #2c3d39;
+    --bg: #090d0c;
+    --surface: #0f1514;
+    --surface-2: #141c1a;
+
+    --brand: #34d399;
+    --brand-hover: #6ee7b7;
+    --brand-soft: #0f2e25;
+    --on-brand: #03231a;
+    --accent: #34d399;
+
+    --ok: #6ee7b7;
+    --ok-soft: #0f2e25;
+    --err: #ff8f86;
+    --err-soft: #341613;
+    --warn: #f5c864;
+    --warn-soft: #33280a;
+
+    --side: #060908;
+    --side-text: #8fa39b;
+    --side-active: #111a18;
+
+    --radius: 8px;
+    --radius-sm: 6px;
+    --shadow: none;
+    --focus: 0 0 0 3px rgba(52, 211, 153, .35);
+}
+
+body { font-size: 14px; }
+h1 { font-size: 22px; }
+
+/* figures, dates and ids in a monospace face so columns line up */
+.num { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: .93em; letter-spacing: -.01em; }
+
+th, td { padding: 9px 14px; }
+th { font-size: 12px; }
+.card { box-shadow: none; }
+.brand-mark { background: var(--accent); color: #03231a; border-radius: 6px; }
+.nav a.active { box-shadow: inset 2px 0 0 var(--accent); }
+.btn { height: 38px; }
+.btn-sm { height: 30px; }
+input[type=text], input[type=password], select { height: 38px; }
+
+@media (min-width: 861px) {
+    .shell { grid-template-columns: 208px minmax(0, 1fr); }
+    .page { max-width: none; }
+}
+
+.auth-art {
+    background:
+        radial-gradient(700px 420px at 15% 105%, rgba(52, 211, 153, .28), transparent 60%),
+        var(--side);
+}

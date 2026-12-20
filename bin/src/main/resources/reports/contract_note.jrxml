@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JasperReports 7 JRXML (not compatible with JasperReports 6 - see README) -->
+<jasperReport name="contract_note" language="java"
+              pageWidth="595" pageHeight="842" columnWidth="535"
+              leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <style name="Base" default="true" fontName="DejaVu Sans" fontSize="9.0"/>
+
+    <!-- Parameters passed from the web layer -->
+    <parameter name="BRAND_NAME" class="java.lang.String"/>
+    <parameter name="STATEMENT_DATE" class="java.lang.String"/>
+    <parameter name="MATCH_ID" class="java.lang.String"/>
+    <parameter name="CONTRACT_NO" class="java.lang.String"/>
+    <parameter name="ACCOUNT_NO" class="java.lang.String"/>
+    <parameter name="CUSTOMER_NAME" class="java.lang.String"/>
+    <parameter name="GENERATED_ON" class="java.lang.String"/>
+
+    <!-- Fields come from the Trade entity getters (symbol, side, quantity, price, amount) -->
+    <field name="symbol" class="java.lang.String"/>
+    <field name="side" class="java.lang.String"/>
+    <field name="quantity" class="java.lang.Integer"/>
+    <field name="price" class="java.math.BigDecimal"/>
+    <field name="amount" class="java.math.BigDecimal"/>
+
+    <variable name="TOTAL_AMOUNT" class="java.math.BigDecimal" calculation="Sum">
+        <expression><![CDATA[$F{amount}]]></expression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <title height="118">
+        <element kind="textField" x="0" y="0" width="535" height="30" blankWhenNull="true" fontSize="18.0" bold="true">
+            <expression><![CDATA[$P{BRAND_NAME}]]></expression>
+        </element>
+        <element kind="staticText" x="0" y="32" width="535" height="20" fontSize="12.0" bold="true">
+            <text><![CDATA[CONTRACT NOTE]]></text>
+        </element>
+        <element kind="line" x="0" y="58" width="535" height="1"/>
+        <element kind="staticText" x="0" y="66" width="100" height="14" bold="true">
+            <text><![CDATA[Statement Date :]]></text>
+        </element>
+        <element kind="textField" x="100" y="66" width="170" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{STATEMENT_DATE}]]></expression>
+        </element>
+        <element kind="staticText" x="0" y="82" width="100" height="14" bold="true">
+            <text><![CDATA[Match Id :]]></text>
+        </element>
+        <element kind="textField" x="100" y="82" width="170" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{MATCH_ID}]]></expression>
+        </element>
+        <element kind="staticText" x="0" y="98" width="100" height="14" bold="true">
+            <text><![CDATA[Contract No. :]]></text>
+        </element>
+        <element kind="textField" x="100" y="98" width="170" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{CONTRACT_NO}]]></expression>
+        </element>
+        <element kind="staticText" x="290" y="66" width="85" height="14" bold="true">
+            <text><![CDATA[Customer :]]></text>
+        </element>
+        <element kind="textField" x="375" y="66" width="160" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{CUSTOMER_NAME}]]></expression>
+        </element>
+        <element kind="staticText" x="290" y="82" width="85" height="14" bold="true">
+            <text><![CDATA[Account No. :]]></text>
+        </element>
+        <element kind="textField" x="375" y="82" width="160" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{ACCOUNT_NO}]]></expression>
+        </element>
+        <element kind="staticText" x="290" y="98" width="85" height="14" bold="true">
+            <text><![CDATA[Generated on :]]></text>
+        </element>
+        <element kind="textField" x="375" y="98" width="160" height="14" blankWhenNull="true">
+            <expression><![CDATA[$P{GENERATED_ON}]]></expression>
+        </element>
+    </title>
+
+    <columnHeader height="22">
+        <element kind="staticText" x="0" y="0" width="180" height="20" mode="Opaque" backcolor="#EFE3A8" vTextAlign="Middle" bold="true">
+            <text><![CDATA[ Symbol]]></text>
+        </element>
+        <element kind="staticText" x="180" y="0" width="60" height="20" mode="Opaque" backcolor="#EFE3A8" vTextAlign="Middle" bold="true">
+            <text><![CDATA[Side]]></text>
+        </element>
+        <element kind="staticText" x="240" y="0" width="90" height="20" mode="Opaque" backcolor="#EFE3A8" vTextAlign="Middle" bold="true" hTextAlign="Right">
+            <text><![CDATA[Quantity]]></text>
+        </element>
+        <element kind="staticText" x="330" y="0" width="100" height="20" mode="Opaque" backcolor="#EFE3A8" vTextAlign="Middle" bold="true" hTextAlign="Right">
+            <text><![CDATA[Price]]></text>
+        </element>
+        <element kind="staticText" x="430" y="0" width="105" height="20" mode="Opaque" backcolor="#EFE3A8" vTextAlign="Middle" bold="true" hTextAlign="Right">
+            <text><![CDATA[Amount ]]></text>
+        </element>
+    </columnHeader>
+
+    <detail>
+        <band height="18">
+            <element kind="textField" x="0" y="0" width="180" height="16" blankWhenNull="true">
+                <expression><![CDATA[" " + $F{symbol}]]></expression>
+            </element>
+            <element kind="textField" x="180" y="0" width="60" height="16" blankWhenNull="true">
+                <expression><![CDATA[$F{side}]]></expression>
+            </element>
+            <element kind="textField" x="240" y="0" width="90" height="16" blankWhenNull="true" hTextAlign="Right" pattern="#,##0">
+                <expression><![CDATA[$F{quantity}]]></expression>
+            </element>
+            <element kind="textField" x="330" y="0" width="100" height="16" blankWhenNull="true" hTextAlign="Right" pattern="#,##0.00">
+                <expression><![CDATA[$F{price}]]></expression>
+            </element>
+            <element kind="textField" x="430" y="0" width="100" height="16" blankWhenNull="true" hTextAlign="Right" pattern="#,##0.00">
+                <expression><![CDATA[$F{amount}]]></expression>
+            </element>
+            <element kind="line" x="0" y="17" width="535" height="1" forecolor="#CCCCCC"/>
+        </band>
+    </detail>
+
+    <pageFooter height="22">
+        <element kind="textField" x="400" y="4" width="100" height="14" blankWhenNull="true" hTextAlign="Right" fontSize="8.0">
+            <expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of"]]></expression>
+        </element>
+        <element kind="textField" x="502" y="4" width="33" height="14" blankWhenNull="true" evaluationTime="Report" fontSize="8.0">
+            <expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+        </element>
+    </pageFooter>
+
+    <summary height="60">
+        <element kind="line" x="330" y="4" width="205" height="1"/>
+        <element kind="staticText" x="330" y="8" width="100" height="16" hTextAlign="Right" bold="true">
+            <text><![CDATA[Total :]]></text>
+        </element>
+        <element kind="textField" x="430" y="8" width="100" height="16" blankWhenNull="true" hTextAlign="Right" pattern="#,##0.00" bold="true">
+            <expression><![CDATA[$V{TOTAL_AMOUNT}]]></expression>
+        </element>
+        <element kind="staticText" x="0" y="40" width="535" height="14" fontSize="8.0">
+            <text><![CDATA[This is a system generated demo document and does not require a signature.]]></text>
+        </element>
+    </summary>
+</jasperReport>

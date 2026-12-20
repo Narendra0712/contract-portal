@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  PDF template (portal.pdf.engine=html). It is converted by OpenHTMLtoPDF, so keep it well-formed XHTML:
+  close every tag (<br/>, <meta .../>), no &nbsp; (use &#160;), and keep styles in this <style> block.
+  Dynamic variables come from ContractNoteData as ${d.xxx}: brandName, statementDate, matchId, contractNo,
+  accountNo, customerName, generatedOn, trades (symbol, side, quantity, price, amount) and total.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="'Contract Note ' + ${d.contractNo}">Contract Note</title>
+    <style>
+        @page { size: A4; margin: 28pt 30pt 36pt 30pt;
+                @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; } }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; color: #1b1f24; }
+        h1 { font-size: 19pt; margin: 0 0 2pt 0; }
+        h2 { font-size: 12pt; margin: 0 0 10pt 0; letter-spacing: 1pt; }
+        table.meta { width: 100%; border-top: 1pt solid #1b1f24; border-collapse: collapse; margin-bottom: 14pt; }
+        table.meta td { padding: 3pt 0; vertical-align: top; }
+        table.meta td.label { font-weight: bold; width: 17%; }
+        table.meta td.value { width: 33%; }
+        table.trades { width: 100%; border-collapse: collapse; }
+        table.trades th { background: #efe3a8; text-align: left; padding: 5pt 6pt; }
+        table.trades td { padding: 4pt 6pt; border-bottom: 1pt solid #ccc; }
+        .num { text-align: right; }
+        tr.total td { border-bottom: none; border-top: 1.5pt solid #1b1f24; font-weight: bold; padding-top: 6pt; }
+        p.note { margin-top: 28pt; font-size: 8pt; color: #555; }
+    </style>
+</head>
+<body>
+    <h1 th:text="${d.brandName}">YOUR BRAND</h1>
+    <h2>CONTRACT NOTE</h2>
+
+    <table class="meta">
+        <tr>
+            <td class="label">Statement Date :</td><td class="value" th:text="${d.statementDate}">13/12/2026</td>
+            <td class="label">Customer :</td><td class="value" th:text="${d.customerName}">Customer</td>
+        </tr>
+        <tr>
+            <td class="label">Match Id :</td><td class="value" th:text="${d.matchId}">M-5001</td>
+            <td class="label">Account No. :</td><td class="value" th:text="${d.accountNo}">ACC001</td>
+        </tr>
+        <tr>
+            <td class="label">Contract No. :</td><td class="value" th:text="${d.contractNo}">CN-1001</td>
+            <td class="label">Generated on :</td><td class="value" th:text="${d.generatedOn}">13/12/2026 10:00</td>
+        </tr>
+    </table>
+
+    <table class="trades">
+        <thead>
+        <tr>
+            <th>Symbol</th><th>Side</th><th class="num">Quantity</th><th class="num">Price</th><th class="num">Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${d.trades}">
+            <td th:text="${t.symbol}">SYMBOL</td>
+            <td th:text="${t.side}">BUY</td>
+            <td class="num" th:text="${#numbers.formatInteger(t.quantity, 1, 'COMMA')}">100</td>
+            <td class="num" th:text="${#numbers.formatDecimal(t.price, 1, 'COMMA', 2, 'POINT')}">250.50</td>
+            <td class="num" th:text="${#numbers.formatDecimal(t.amount, 1, 'COMMA', 2, 'POINT')}">25,050.00</td>
+        </tr>
+        <tr class="total">
+            <td colspan="4" class="num">Total :</td>
+            <td class="num" th:text="${#numbers.formatDecimal(d.total, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="note">This is a system generated document and does not require a signature.</p>
+</body>
+</html>
